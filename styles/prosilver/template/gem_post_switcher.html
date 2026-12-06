@@ -18,19 +18,121 @@
 			<br /><span class="gensmall">{L_GEM_SET_AS_DEFAULT_HINT}</span></dd>
 	</dl>
 
-	<!-- IF .gem_sidebar_images -->
-	<dl>
-		<dt><label for="gem_sidebar_image_id">{L_GEM_SIDEBAR_IMAGE}</label></dt>
-		<dd>
-			<select id="gem_sidebar_image_id" name="gem_sidebar_image_id">
-				<option value="0">{L_GEM_USE_DEFAULT_IMAGE}</option>
-				<!-- BEGIN gem_sidebar_images -->
-				<option value="{gem_sidebar_images.IMAGE_ID}"<!-- IF gem_sidebar_images.SELECTED --> selected="selected"<!-- ENDIF -->>{gem_sidebar_images.LABEL}</option>
-				<!-- END gem_sidebar_images -->
-			</select>
-			<br /><span class="gensmall">{L_GEM_SIDEBAR_IMAGE_HINT}</span>
-		</dd>
-	</dl>
-	<!-- ENDIF -->
+	<div id="gem-dynamic-switcher-content"
+		data-ajax-url="{U_GEM_AJAX_SWITCHER}"
+		data-post-id="{GEM_CURRENT_POST_ID}"
+		data-sidebar-image-label="{L_GEM_SIDEBAR_IMAGE}"
+		data-sidebar-image-hint="{L_GEM_SIDEBAR_IMAGE_HINT}"
+		data-use-default-image-label="{L_GEM_USE_DEFAULT_IMAGE}"
+		data-suppress-label="{L_GEM_SUPPRESS_FOR_THIS_POST}">
+		<!-- IF .gem_sidebar_images -->
+		<dl id="gem-sidebar-image-wrapper">
+			<dt><label for="gem_sidebar_image_id">{L_GEM_SIDEBAR_IMAGE}</label></dt>
+			<dd>
+				<select id="gem_sidebar_image_id" name="gem_sidebar_image_id">
+					<option value="0">{L_GEM_USE_DEFAULT_IMAGE}</option>
+					<!-- BEGIN gem_sidebar_images -->
+					<option value="{gem_sidebar_images.IMAGE_ID}"<!-- IF gem_sidebar_images.SELECTED --> selected="selected"<!-- ENDIF -->>{gem_sidebar_images.LABEL}</option>
+					<!-- END gem_sidebar_images -->
+				</select>
+				<br /><span class="gensmall">{L_GEM_SIDEBAR_IMAGE_HINT}</span>
+			</dd>
+		</dl>
+		<!-- ENDIF -->
+
+		<!-- BEGIN gem_cosmetic_categories -->
+		<dl class="gem-cosmetic-category">
+			<dt>{gem_cosmetic_categories.CATEGORY_NAME}</dt>
+			<dd>
+				<span class="gensmall">{gem_cosmetic_categories.ITEM_NAME}</span><br />
+				<label>
+					<input type="checkbox" name="gem_cosmetic_suppress[{gem_cosmetic_categories.CATEGORY_ID}]" value="1"<!-- IF gem_cosmetic_categories.S_SUPPRESSED --> checked="checked"<!-- ENDIF --> />
+					{L_GEM_SUPPRESS_FOR_THIS_POST}
+				</label>
+			</dd>
+		</dl>
+		<!-- END gem_cosmetic_categories -->
+	</div>
 </fieldset>
+
+<script>
+(function() {
+	'use strict';
+
+	var characterSelect = document.getElementById('gem_character_id');
+	var contentWrapper = document.getElementById('gem-dynamic-switcher-content');
+	if (!characterSelect || !contentWrapper) { return; }
+
+	// Read from data-* attributes, not inline JS string literals - these
+	// are translator-controlled strings (and category/item names are
+	// admin-typed free text) that can and do contain apostrophes, which
+	// would silently break a bare '...' JS string substituted directly by
+	// the template engine (it does not escape for JS context at all).
+	// HTML attributes tolerate single quotes safely; only a literal double
+	// quote in the string would still be a risk, which none of these are.
+	var ajaxUrl = contentWrapper.getAttribute('data-ajax-url');
+	var currentPostId = contentWrapper.getAttribute('data-post-id');
+	var sidebarImageLabel = contentWrapper.getAttribute('data-sidebar-image-label');
+	var sidebarImageHint = contentWrapper.getAttribute('data-sidebar-image-hint');
+	var useDefaultImageLabel = contentWrapper.getAttribute('data-use-default-image-label');
+	var suppressLabel = contentWrapper.getAttribute('data-suppress-label');
+
+	function escapeHtml(str) {
+		var div = document.createElement('div');
+		div.appendChild(document.createTextNode(str));
+		return div.innerHTML;
+	}
+
+	function buildSidebarImageHtml(images) {
+		if (!images.length) { return ''; }
+		var html = '<dl id="gem-sidebar-image-wrapper"><dt><label for="gem_sidebar_image_id">'
+			+ escapeHtml(sidebarImageLabel) + '</label></dt><dd><select id="gem_sidebar_image_id" name="gem_sidebar_image_id">';
+		html += '<option value="0">' + escapeHtml(useDefaultImageLabel) + '</option>';
+		images.forEach(function(img) {
+			html += '<option value="' + img.image_id + '"' + (img.selected ? ' selected="selected"' : '') + '>' + escapeHtml(img.label) + '</option>';
+		});
+		html += '</select><br /><span class="gensmall">' + escapeHtml(sidebarImageHint) + '</span></dd></dl>';
+		return html;
+	}
+
+	function buildCosmeticCategoriesHtml(categories) {
+		var html = '';
+		categories.forEach(function(cat) {
+			html += '<dl class="gem-cosmetic-category"><dt>' + escapeHtml(cat.category_name) + '</dt><dd>'
+				+ '<span class="gensmall">' + escapeHtml(cat.item_name) + '</span><br />'
+				+ '<label><input type="checkbox" name="gem_cosmetic_suppress[' + cat.category_id + ']" value="1"'
+				+ (cat.suppressed ? ' checked="checked"' : '') + ' /> ' + escapeHtml(suppressLabel) + '</label></dd></dl>';
+		});
+		return html;
+	}
+
+	characterSelect.addEventListener('change', function() {
+		var characterId = characterSelect.value;
+
+		if (!characterId || characterId === '0') {
+			// Posting as the player directly - nothing character-specific applies.
+			contentWrapper.innerHTML = '';
+			return;
+		}
+
+		var url = ajaxUrl + (ajaxUrl.indexOf('?') === -1 ? '?' : '&') + 'character_id=' + encodeURIComponent(characterId)
+			+ '&p=' + encodeURIComponent(currentPostId);
+
+		fetch(url, { credentials: 'same-origin' })
+			.then(function(response) {
+				if (!response.ok) { throw new Error('Request failed'); }
+				return response.json();
+			})
+			.then(function(data) {
+				if (data.error) { return; }
+				contentWrapper.innerHTML = buildSidebarImageHtml(data.sidebar_images) + buildCosmeticCategoriesHtml(data.cosmetic_categories);
+			})
+			.catch(function() {
+				// Leave whatever was already there rather than break the
+				// form - the player can still submit with the prior
+				// selections, this only affects the live-refresh convenience.
+			});
+	});
+})();
+</script>
 <!-- ENDIF -->

@@ -1,0 +1,42 @@
+<!-- IF GEM_S_HAS_TOPIC_FIELDS -->
+<fieldset id="gem-topic-fields">
+	<legend>{L_GEM_TOPIC_DETAILS}</legend>
+
+	<!-- BEGIN gem_topic_fields -->
+	<dl>
+		<dt><label for="gem_topic_field_{gem_topic_fields.FIELD_ID}">{gem_topic_fields.LABEL}<!-- IF gem_topic_fields.REQUIRED --> *<!-- ENDIF --></label></dt>
+		<dd>
+			<!-- IF gem_topic_fields.S_TEXT -->
+				<input type="text" id="gem_topic_field_{gem_topic_fields.FIELD_ID}" name="gem_topic_field_{gem_topic_fields.FIELD_ID}" value="{gem_topic_fields.VALUE}" class="inputbox" />
+			<!-- ELSEIF gem_topic_fields.S_TEXTAREA -->
+				<textarea id="gem_topic_field_{gem_topic_fields.FIELD_ID}" name="gem_topic_field_{gem_topic_fields.FIELD_ID}" rows="4" cols="45">{gem_topic_fields.VALUE}</textarea>
+			<!-- ELSEIF gem_topic_fields.S_URL -->
+				<input type="url" id="gem_topic_field_{gem_topic_fields.FIELD_ID}" name="gem_topic_field_{gem_topic_fields.FIELD_ID}" value="{gem_topic_fields.VALUE}" class="inputbox" />
+			<!-- ELSEIF gem_topic_fields.S_IMAGE -->
+				<input type="text" id="gem_topic_field_{gem_topic_fields.FIELD_ID}" name="gem_topic_field_{gem_topic_fields.FIELD_ID}" value="{gem_topic_fields.VALUE}" class="inputbox" placeholder="https://..." />
+				<!-- IF gem_topic_fields.VALUE -->
+				<br /><img src="{gem_topic_fields.VALUE}" alt="" style="max-width: 150px; max-height: 150px; margin-top: 4px;" />
+				<!-- ENDIF -->
+			<!-- ELSEIF gem_topic_fields.S_DATE -->
+				<input type="date" id="gem_topic_field_{gem_topic_fields.FIELD_ID}" name="gem_topic_field_{gem_topic_fields.FIELD_ID}" value="{gem_topic_fields.VALUE}" class="inputbox" />
+			<!-- ELSEIF gem_topic_fields.S_CHECKBOX -->
+				<input type="checkbox" id="gem_topic_field_{gem_topic_fields.FIELD_ID}" name="gem_topic_field_{gem_topic_fields.FIELD_ID}" value="1"<!-- IF gem_topic_fields.CHECKED --> checked="checked"<!-- ENDIF --> />
+			<!-- ELSEIF gem_topic_fields.S_SELECT -->
+				<select id="gem_topic_field_{gem_topic_fields.FIELD_ID}" name="gem_topic_field_{gem_topic_fields.FIELD_ID}">
+					<option value=""></option>
+					<!-- BEGIN choices -->
+					<option value="{gem_topic_fields.choices.VALUE}"<!-- IF gem_topic_fields.choices.SELECTED --> selected="selected"<!-- ENDIF -->>{gem_topic_fields.choices.LABEL}</option>
+					<!-- END choices -->
+				</select>
+			<!-- ELSEIF gem_topic_fields.S_MULTISELECT -->
+				<select id="gem_topic_field_{gem_topic_fields.FIELD_ID}" name="gem_topic_field_{gem_topic_fields.FIELD_ID}[]" multiple="multiple" size="4">
+					<!-- BEGIN choices -->
+					<option value="{gem_topic_fields.choices.VALUE}"<!-- IF gem_topic_fields.choices.SELECTED --> selected="selected"<!-- ENDIF -->>{gem_topic_fields.choices.LABEL}</option>
+					<!-- END choices -->
+				</select>
+			<!-- ENDIF -->
+		</dd>
+	</dl>
+	<!-- END gem_topic_fields -->
+</fieldset>
+<!-- ENDIF -->

@@ -1,9 +1,9 @@
 <!-- INCLUDE overall_header.html -->
 
-<h1>{L_ACP_PROFILE_FIELDS}</h1>
+<h1>Gem Settings</h1>
 
 <p class="gem-mode-tabs">
-	<a href="{U_FIELDS_MODE}" class="gem-tab<!-- IF not S_SECTIONS_MODE and not S_SETTINGS_MODE_TAB and not S_TICKET_CATEGORIES_MODE and not S_CONNECTION_CATEGORIES_MODE and not S_WANTED_UMBRELLA_TAGS_MODE and not S_REGISTRATION_STEPS_MODE and not S_SHOP_ITEMS_MODE and not S_POINTS_AWARD_MODE and not S_POINTS_FORUM_RULES_MODE --> gem-tab-active<!-- ENDIF -->">{L_ACP_PROFILE_FIELDS_MANAGE}</a>
+	<a href="{U_FIELDS_MODE}" class="gem-tab<!-- IF not S_SECTIONS_MODE and not S_SETTINGS_MODE_TAB and not S_TICKET_CATEGORIES_MODE and not S_CONNECTION_CATEGORIES_MODE and not S_WANTED_UMBRELLA_TAGS_MODE and not S_REGISTRATION_STEPS_MODE and not S_SHOP_ITEMS_MODE and not S_POINTS_AWARD_MODE and not S_POINTS_FORUM_RULES_MODE and not S_COSMETIC_CATEGORIES_MODE and not S_TOPIC_FIELDS_MODE and not S_GROUP_ROLES_MODE and not S_RECENT_THREADS_BLOCK_MODE and not S_AWARDS_MODE and not S_AWARD_CATEGORIES_MODE --> gem-tab-active<!-- ENDIF -->">{L_ACP_PROFILE_FIELDS_MANAGE}</a>
 	&nbsp;|&nbsp;
 	<a href="{U_SECTIONS_MODE}" class="gem-tab<!-- IF S_SECTIONS_MODE --> gem-tab-active<!-- ENDIF -->">{L_ACP_PROFILE_SECTIONS_MANAGE}</a>
 	&nbsp;|&nbsp;
@@ -22,6 +22,18 @@
 	<a href="{U_POINTS_AWARD_MODE}" class="gem-tab<!-- IF S_POINTS_AWARD_MODE --> gem-tab-active<!-- ENDIF -->">{L_ACP_POINTS_AWARD}</a>
 	&nbsp;|&nbsp;
 	<a href="{U_POINTS_FORUM_RULES_MODE}" class="gem-tab<!-- IF S_POINTS_FORUM_RULES_MODE --> gem-tab-active<!-- ENDIF -->">{L_ACP_POINTS_FORUM_RULES}</a>
+	&nbsp;|&nbsp;
+	<a href="{U_COSMETIC_CATEGORIES_MODE}" class="gem-tab<!-- IF S_COSMETIC_CATEGORIES_MODE --> gem-tab-active<!-- ENDIF -->">{L_ACP_COSMETIC_CATEGORIES}</a>
+	&nbsp;|&nbsp;
+	<a href="{U_TOPIC_FIELDS_MODE}" class="gem-tab<!-- IF S_TOPIC_FIELDS_MODE --> gem-tab-active<!-- ENDIF -->">{L_ACP_TOPIC_FIELDS}</a>
+	&nbsp;|&nbsp;
+	<a href="{U_GROUP_ROLES_MODE}" class="gem-tab<!-- IF S_GROUP_ROLES_MODE --> gem-tab-active<!-- ENDIF -->">{L_ACP_GROUP_ROLES}</a>
+	&nbsp;|&nbsp;
+	<a href="{U_RECENT_THREADS_BLOCK_MODE}" class="gem-tab<!-- IF S_RECENT_THREADS_BLOCK_MODE --> gem-tab-active<!-- ENDIF -->">{L_ACP_RECENT_THREADS_BLOCK}</a>
+	&nbsp;|&nbsp;
+	<a href="{U_AWARDS_MODE}" class="gem-tab<!-- IF S_AWARDS_MODE --> gem-tab-active<!-- ENDIF -->">{L_ACP_AWARDS}</a>
+	&nbsp;|&nbsp;
+	<a href="{U_AWARD_CATEGORIES_MODE}" class="gem-tab<!-- IF S_AWARD_CATEGORIES_MODE --> gem-tab-active<!-- ENDIF -->">{L_ACP_AWARD_CATEGORIES}</a>
 </p>
 
 <!-- IF S_SETTINGS_MODE -->
@@ -67,6 +79,47 @@
 				<dd><input type="number" id="gem_points_per_registration" name="gem_points_per_registration" value="{GEM_POINTS_PER_REGISTRATION}" min="0" size="4" class="inputbox" />
 					<br /><span class="gem-hint">{L_GEM_POINTS_PER_REGISTRATION_HINT}</span></dd>
 			</dl>
+			<dl>
+				<dt><label for="gem_allow_points_transfer">{L_GEM_ALLOW_POINTS_TRANSFER}</label></dt>
+				<dd><input type="checkbox" id="gem_allow_points_transfer" name="gem_allow_points_transfer" value="1"<!-- IF GEM_ALLOW_POINTS_TRANSFER --> checked="checked"<!-- ENDIF --> />
+					<br /><span class="gem-hint">{L_GEM_ALLOW_POINTS_TRANSFER_HINT}</span></dd>
+			</dl>
+			<dl>
+				<dt><label for="gem_min_points_transfer">{L_GEM_MIN_POINTS_TRANSFER}</label></dt>
+				<dd><input type="number" id="gem_min_points_transfer" name="gem_min_points_transfer" value="{GEM_MIN_POINTS_TRANSFER}" min="1" size="4" class="inputbox" /></dd>
+			</dl>
+			<dl>
+				<dt><label for="gem_avatar_topic_lists">{L_GEM_AVATAR_TOPIC_LISTS}</label></dt>
+				<dd><input type="checkbox" id="gem_avatar_topic_lists" name="gem_avatar_topic_lists" value="1"<!-- IF GEM_AVATAR_TOPIC_LISTS --> checked="checked"<!-- ENDIF --> /></dd>
+			</dl>
+			<dl>
+				<dt><label for="gem_avatar_forum_lists">{L_GEM_AVATAR_FORUM_LISTS}</label></dt>
+				<dd><input type="checkbox" id="gem_avatar_forum_lists" name="gem_avatar_forum_lists" value="1"<!-- IF GEM_AVATAR_FORUM_LISTS --> checked="checked"<!-- ENDIF --> />
+					<br /><span class="gem-hint">{L_GEM_AVATAR_FORUM_LISTS_HINT}</span></dd>
+			</dl>
+			<dl>
+				<dt><label for="gem_avatar_recent_threads">{L_GEM_AVATAR_RECENT_THREADS}</label></dt>
+				<dd><input type="checkbox" id="gem_avatar_recent_threads" name="gem_avatar_recent_threads" value="1"<!-- IF GEM_AVATAR_RECENT_THREADS --> checked="checked"<!-- ENDIF --> /></dd>
+			</dl>
+			<dl>
+				<dt><label for="gem_ingame_time_enabled">{L_GEM_INGAME_TIME_ENABLED}</label></dt>
+				<dd><input type="checkbox" id="gem_ingame_time_enabled" name="gem_ingame_time_enabled" value="1"<!-- IF GEM_INGAME_TIME_ENABLED --> checked="checked"<!-- ENDIF --> />
+					<br /><span class="gem-hint">{L_GEM_INGAME_TIME_ENABLED_HINT}</span></dd>
+			</dl>
+			<dl>
+				<dt><label for="gem_ingame_time_min_year">{L_GEM_INGAME_TIME_YEAR_RANGE}</label></dt>
+				<dd>
+					<input type="number" id="gem_ingame_time_min_year" name="gem_ingame_time_min_year" value="{GEM_INGAME_TIME_MIN_YEAR}" size="6" class="inputbox" />
+					&mdash;
+					<input type="number" id="gem_ingame_time_max_year" name="gem_ingame_time_max_year" value="{GEM_INGAME_TIME_MAX_YEAR}" size="6" class="inputbox" />
+					<br /><span class="gem-hint">{L_GEM_INGAME_TIME_YEAR_RANGE_HINT}</span>
+				</dd>
+			</dl>
+			<dl>
+				<dt><label for="gem_award_badge_limit">{L_GEM_AWARD_BADGE_LIMIT}</label></dt>
+				<dd><input type="number" id="gem_award_badge_limit" name="gem_award_badge_limit" value="{GEM_AWARD_BADGE_LIMIT}" min="1" size="4" class="inputbox" />
+					<br /><span class="gem-hint">{L_GEM_AWARD_BADGE_LIMIT_HINT}</span></dd>
+			</dl>
 		</fieldset>
 		<p class="submit-buttons">
 			<input type="submit" name="submit" class="button1" value="{L_SUBMIT}" />
@@ -87,6 +140,11 @@
 				<dt><label for="is_character_application">{L_GEM_IS_APPLICATION}</label></dt>
 				<dd><input type="checkbox" id="is_character_application" name="is_character_application" value="1"<!-- IF IS_APPLICATION --> checked="checked"<!-- ENDIF --> />
 					<br /><span class="gem-hint">{L_GEM_IS_APPLICATION_HINT}</span></dd>
+			</dl>
+			<dl>
+				<dt><label for="is_award_request">{L_GEM_IS_AWARD_REQUEST}</label></dt>
+				<dd><input type="checkbox" id="is_award_request" name="is_award_request" value="1"<!-- IF IS_AWARD_REQUEST --> checked="checked"<!-- ENDIF --> />
+					<br /><span class="gem-hint">{L_GEM_IS_AWARD_REQUEST_HINT}</span></dd>
 			</dl>
 			<dl>
 				<dt><label for="required_group">{L_GEM_REQUIRED_GROUP}</label></dt>
@@ -125,6 +183,7 @@
 			<tr>
 				<th>{L_GEM_CATEGORY_NAME}</th>
 				<th>{L_GEM_IS_APPLICATION}</th>
+				<th>{L_GEM_IS_AWARD_REQUEST}</th>
 				<th>{L_ACTIONS}</th>
 			</tr>
 		</thead>
@@ -133,6 +192,7 @@
 			<tr>
 				<td>{ticket_categories.CATEGORY_NAME}</td>
 				<td><!-- IF ticket_categories.IS_APPLICATION -->{L_YES}<!-- ELSE -->{L_NO}<!-- ENDIF --></td>
+				<td><!-- IF ticket_categories.IS_AWARD_REQUEST -->{L_YES}<!-- ELSE -->{L_NO}<!-- ENDIF --></td>
 				<td>
 					<a href="{ticket_categories.U_EDIT}">{L_EDIT}</a>
 					&nbsp;|&nbsp;
@@ -338,6 +398,29 @@
 				<dd><input type="checkbox" id="active" name="active" value="1"<!-- IF S_ACTIVE --> checked="checked"<!-- ENDIF --> />
 					<br /><span class="gem-hint">{L_GEM_ITEM_ACTIVE_HINT}</span></dd>
 			</dl>
+			<dl>
+				<dt><label for="cosmetic_category_id">{L_GEM_COSMETIC_CATEGORY}</label></dt>
+				<dd>
+					<select id="cosmetic_category_id" name="cosmetic_category_id">
+						<option value="0">{L_GEM_NONE}</option>
+						<!-- BEGIN cosmetic_category_options -->
+						<option value="{cosmetic_category_options.VALUE}"<!-- IF cosmetic_category_options.SELECTED --> selected="selected"<!-- ENDIF -->>{cosmetic_category_options.LABEL}</option>
+						<!-- END cosmetic_category_options -->
+					</select>
+					<br /><span class="gem-hint">{L_GEM_COSMETIC_CATEGORY_HINT}</span>
+				</dd>
+			</dl>
+			<dl>
+				<dt><label for="css_class">{L_GEM_CSS_CLASS}</label></dt>
+				<dd><input type="text" id="css_class" name="css_class" value="{CSS_CLASS}" maxlength="100" class="inputbox" />
+					<br /><span class="gem-hint">{L_GEM_CSS_CLASS_HINT}</span></dd>
+			</dl>
+			<dl>
+				<dt><label for="display_image_url">{L_GEM_DISPLAY_IMAGE_URL}</label></dt>
+				<dd><input type="text" id="display_image_url" name="display_image_url" value="{DISPLAY_IMAGE_URL}" maxlength="255" class="inputbox" />
+					<br /><span class="gem-hint">{L_GEM_DISPLAY_IMAGE_URL_HINT}</span>
+					<!-- IF DISPLAY_IMAGE_URL --><br /><img src="{DISPLAY_IMAGE_URL}" alt="" style="max-width: 150px; max-height: 150px; margin-top: 5px;" /><!-- ENDIF --></dd>
+			</dl>
 		</fieldset>
 		<p class="submit-buttons">
 			<input type="submit" name="submit" class="button1" value="{L_SUBMIT}" />
@@ -375,6 +458,166 @@
 				</td>
 			</tr>
 			<!-- END shop_items -->
+		</tbody>
+	</table>
+
+<!-- ELSEIF S_AWARDS_MODE and S_EDIT_AWARD -->
+	<!-- ============ AWARD ADD/EDIT FORM ============ -->
+	<form id="acp_award_form" method="post" action="{U_SAVE}" enctype="multipart/form-data">
+		<fieldset>
+			<legend>{L_GEM_AWARD_DETAILS}</legend>
+			<dl>
+				<dt><label for="name">{L_GEM_AWARD_NAME}</label></dt>
+				<dd><input type="text" id="name" name="name" value="{NAME}" maxlength="255" class="inputbox" /></dd>
+			</dl>
+			<dl>
+				<dt><label for="description">{L_GEM_AWARD_DESCRIPTION}</label></dt>
+				<dd><textarea id="description" name="description" rows="4" cols="45">{DESCRIPTION}</textarea></dd>
+			</dl>
+			<dl>
+				<dt><label for="image_upload">{L_GEM_AWARD_IMAGE_UPLOAD}</label></dt>
+				<dd><input type="file" id="image_upload" name="image_upload" />
+					<br /><span class="gem-hint">{L_GEM_AWARD_IMAGE_UPLOAD_HINT}</span></dd>
+			</dl>
+			<dl>
+				<dt><label for="image_url">{L_GEM_AWARD_IMAGE_URL}</label></dt>
+				<dd><input type="text" id="image_url" name="image_url" value="{IMAGE_URL}" maxlength="255" class="inputbox" placeholder="https://..." />
+					<br /><span class="gem-hint">{L_GEM_AWARD_IMAGE_URL_HINT}</span>
+					<!-- IF IMAGE_URL --><br /><img src="{IMAGE_URL}" alt="" style="max-width: 100px; max-height: 100px; margin-top: 5px;" /><!-- ENDIF --></dd>
+			</dl>
+			<dl>
+				<dt><label for="active">{L_GEM_AWARD_ACTIVE}</label></dt>
+				<dd><input type="checkbox" id="active" name="active" value="1"<!-- IF S_ACTIVE --> checked="checked"<!-- ENDIF --> />
+					<br /><span class="gem-hint">{L_GEM_AWARD_ACTIVE_HINT}</span></dd>
+			</dl>
+			<dl>
+				<dt><label for="category_id">{L_GEM_AWARD_CATEGORY}</label></dt>
+				<dd>
+					<select id="category_id" name="category_id">
+						<option value="0">{L_GEM_UNCATEGORIZED}</option>
+						<!-- BEGIN award_category_options -->
+						<option value="{award_category_options.VALUE}"<!-- IF award_category_options.SELECTED --> selected="selected"<!-- ENDIF -->>{award_category_options.LABEL}</option>
+						<!-- END award_category_options -->
+					</select>
+				</dd>
+			</dl>
+			<dl>
+				<dt><label for="trigger_type">{L_GEM_AWARD_TRIGGER_TYPE}</label></dt>
+				<dd>
+					<select id="trigger_type" name="trigger_type">
+						<!-- BEGIN trigger_type_options -->
+						<option value="{trigger_type_options.VALUE}"<!-- IF trigger_type_options.SELECTED --> selected="selected"<!-- ENDIF -->>{trigger_type_options.VALUE}</option>
+						<!-- END trigger_type_options -->
+					</select>
+					<br /><span class="gem-hint">{L_GEM_AWARD_TRIGGER_TYPE_HINT}</span>
+				</dd>
+			</dl>
+			<dl>
+				<dt><label for="trigger_value">{L_GEM_AWARD_TRIGGER_VALUE}</label></dt>
+				<dd><input type="number" id="trigger_value" name="trigger_value" value="{TRIGGER_VALUE}" min="0" size="6" class="inputbox" />
+					<br /><span class="gem-hint">{L_GEM_AWARD_TRIGGER_VALUE_HINT}</span></dd>
+			</dl>
+			<dl>
+				<dt><label for="allow_request">{L_GEM_AWARD_ALLOW_REQUEST}</label></dt>
+				<dd><input type="checkbox" id="allow_request" name="allow_request" value="1"<!-- IF S_ALLOW_REQUEST --> checked="checked"<!-- ENDIF --> />
+					<br /><span class="gem-hint">{L_GEM_AWARD_ALLOW_REQUEST_HINT}</span></dd>
+			</dl>
+			<dl>
+				<dt><label for="requires_proof">{L_GEM_AWARD_REQUIRES_PROOF}</label></dt>
+				<dd><input type="checkbox" id="requires_proof" name="requires_proof" value="1"<!-- IF S_REQUIRES_PROOF --> checked="checked"<!-- ENDIF --> />
+					<br /><span class="gem-hint">{L_GEM_AWARD_REQUIRES_PROOF_HINT}</span></dd>
+			</dl>
+		</fieldset>
+		<p class="submit-buttons">
+			<input type="submit" name="submit" class="button1" value="{L_SUBMIT}" />
+			{S_FORM_TOKEN}
+		</p>
+	</form>
+
+<!-- ELSEIF S_AWARDS_MODE -->
+	<!-- ============ AWARDS LIST ============ -->
+	<p><a href="{U_ADD_AWARD}" class="button2">{L_GEM_ADD_AWARD}</a></p>
+
+	<table cellspacing="1">
+		<thead>
+			<tr>
+				<th>{L_GEM_AWARD_NAME}</th>
+				<th>{L_GEM_AWARD_CATEGORY}</th>
+				<th>{L_GEM_AWARD_TRIGGER_TYPE}</th>
+				<th>{L_GEM_AWARD_ALLOW_REQUEST}</th>
+				<th>{L_GEM_AWARD_ACTIVE}</th>
+				<th>{L_ACTIONS}</th>
+			</tr>
+		</thead>
+		<tbody>
+			<!-- BEGIN awards -->
+			<tr>
+				<td>{awards.NAME}</td>
+				<td>{awards.CATEGORY_NAME}</td>
+				<td>{awards.TRIGGER_TYPE}</td>
+				<td><!-- IF awards.S_ALLOW_REQUEST -->{L_YES}<!-- ELSE -->{L_NO}<!-- ENDIF --></td>
+				<td><!-- IF awards.S_ACTIVE -->{L_YES}<!-- ELSE -->{L_NO}<!-- ENDIF --></td>
+				<td>
+					<a href="{awards.U_EDIT}">{L_EDIT}</a>
+					&nbsp;|&nbsp;
+					<a href="{awards.U_DELETE}">{L_DELETE}</a>
+				</td>
+			</tr>
+			<!-- END awards -->
+		</tbody>
+	</table>
+
+<!-- ELSEIF S_AWARD_CATEGORIES_MODE and S_EDIT_AWARD_CATEGORY -->
+	<!-- ============ AWARD CATEGORY ADD/EDIT FORM ============ -->
+	<form id="acp_award_category_form" method="post" action="{U_SAVE}">
+		<fieldset>
+			<legend>{L_GEM_AWARD_CATEGORY_DETAILS}</legend>
+			<dl>
+				<dt><label for="category_name">{L_GEM_CATEGORY_NAME}</label></dt>
+				<dd><input type="text" id="category_name" name="category_name" value="{CATEGORY_NAME}" maxlength="255" class="inputbox" /></dd>
+			</dl>
+			<dl>
+				<dt><label for="applies_to">{L_GEM_AWARD_APPLIES_TO}</label></dt>
+				<dd>
+					<select id="applies_to" name="applies_to">
+						<!-- BEGIN applies_to_options -->
+						<option value="{applies_to_options.VALUE}"<!-- IF applies_to_options.SELECTED --> selected="selected"<!-- ENDIF -->>{applies_to_options.VALUE}</option>
+						<!-- END applies_to_options -->
+					</select>
+					<br /><span class="gem-hint">{L_GEM_AWARD_APPLIES_TO_HINT}</span>
+				</dd>
+			</dl>
+		</fieldset>
+		<p class="submit-buttons">
+			<input type="submit" name="submit" class="button1" value="{L_SUBMIT}" />
+			{S_FORM_TOKEN}
+		</p>
+	</form>
+
+<!-- ELSEIF S_AWARD_CATEGORIES_MODE -->
+	<!-- ============ AWARD CATEGORIES LIST ============ -->
+	<p><a href="{U_ADD_AWARD_CATEGORY}" class="button2">{L_GEM_ADD_AWARD_CATEGORY}</a></p>
+
+	<table cellspacing="1">
+		<thead>
+			<tr>
+				<th>{L_GEM_CATEGORY_NAME}</th>
+				<th>{L_GEM_AWARD_APPLIES_TO}</th>
+				<th>{L_ACTIONS}</th>
+			</tr>
+		</thead>
+		<tbody>
+			<!-- BEGIN award_categories -->
+			<tr>
+				<td>{award_categories.CATEGORY_NAME}</td>
+				<td>{award_categories.APPLIES_TO}</td>
+				<td>
+					<a href="{award_categories.U_EDIT}">{L_EDIT}</a>
+					&nbsp;|&nbsp;
+					<a href="{award_categories.U_DELETE}">{L_DELETE}</a>
+				</td>
+			</tr>
+			<!-- END award_categories -->
 		</tbody>
 	</table>
 
@@ -471,6 +714,199 @@
 		{S_FORM_TOKEN}
 	</p>
 	</form>
+
+<!-- ELSEIF S_TOPIC_FIELDS_MODE and S_EDIT_TOPIC_FIELD -->
+	<!-- ============ TOPIC FIELD ADD/EDIT FORM ============ -->
+	<form id="acp_topic_field_form" method="post" action="{U_SAVE}">
+		<fieldset>
+			<legend>{L_GEM_TOPIC_FIELD_DETAILS}</legend>
+			<dl>
+				<dt><label for="label">{L_PROFILE_FIELD_LABEL}</label></dt>
+				<dd><input type="text" id="label" name="label" value="{LABEL}" maxlength="255" class="inputbox" /></dd>
+			</dl>
+			<dl>
+				<dt><label for="field_key">{L_PROFILE_FIELD_KEY}</label></dt>
+				<dd><input type="text" id="field_key" name="field_key" value="{FIELD_KEY}" maxlength="255" class="inputbox" />
+					<br /><span class="gem-hint">{L_PROFILE_FIELD_KEY_HINT}</span></dd>
+			</dl>
+			<dl>
+				<dt><label for="field_type">{L_PROFILE_FIELD_TYPE}</label></dt>
+				<dd>
+					<select id="field_type" name="field_type">
+						<!-- BEGIN field_type_options -->
+						<option value="{field_type_options.VALUE}"<!-- IF field_type_options.SELECTED --> selected="selected"<!-- ENDIF -->>{field_type_options.VALUE}</option>
+						<!-- END field_type_options -->
+					</select>
+				</dd>
+			</dl>
+			<dl>
+				<dt><label for="field_options">{L_PROFILE_FIELD_OPTIONS}</label></dt>
+				<dd><textarea id="field_options" name="field_options" rows="4" cols="45">{FIELD_OPTIONS}</textarea>
+					<br /><span class="gem-hint">{L_PROFILE_FIELD_OPTIONS_HINT}</span></dd>
+			</dl>
+			<dl>
+				<dt><label for="required">{L_PROFILE_REQUIRED}</label></dt>
+				<dd><input type="checkbox" id="required" name="required" value="1"<!-- IF S_REQUIRED --> checked="checked"<!-- ENDIF --> /></dd>
+			</dl>
+			<dl>
+				<dt><label for="show_on_topic">{L_GEM_SHOW_ON_TOPIC}</label></dt>
+				<dd><input type="checkbox" id="show_on_topic" name="show_on_topic" value="1"<!-- IF S_SHOW_ON_TOPIC --> checked="checked"<!-- ENDIF --> />
+					<br /><span class="gem-hint">{L_GEM_SHOW_ON_TOPIC_HINT}</span></dd>
+			</dl>
+			<dl>
+				<dt><label for="show_on_listing">{L_GEM_SHOW_ON_LISTING}</label></dt>
+				<dd><input type="checkbox" id="show_on_listing" name="show_on_listing" value="1"<!-- IF S_SHOW_ON_LISTING --> checked="checked"<!-- ENDIF --> />
+					<br /><span class="gem-hint">{L_GEM_SHOW_ON_LISTING_HINT}</span></dd>
+			</dl>
+		</fieldset>
+		<p class="submit-buttons">
+			<input type="submit" name="submit" class="button1" value="{L_SUBMIT}" />
+			{S_FORM_TOKEN}
+		</p>
+	</form>
+
+<!-- ELSEIF S_TOPIC_FIELDS_MODE -->
+	<!-- ============ TOPIC FIELDS LIST ============ -->
+	<p><a href="{U_ADD_TOPIC_FIELD}" class="button2">{L_GEM_ADD_TOPIC_FIELD}</a></p>
+
+	<table cellspacing="1">
+		<thead>
+			<tr>
+				<th>{L_PROFILE_FIELD_LABEL}</th>
+				<th>{L_PROFILE_FIELD_TYPE}</th>
+				<th>{L_GEM_SHOW_ON_TOPIC}</th>
+				<th>{L_GEM_SHOW_ON_LISTING}</th>
+				<th>{L_ACTIONS}</th>
+			</tr>
+		</thead>
+		<tbody>
+			<!-- BEGIN topic_fields -->
+			<tr>
+				<td>{topic_fields.LABEL}</td>
+				<td>{topic_fields.FIELD_TYPE}</td>
+				<td><!-- IF topic_fields.S_SHOW_ON_TOPIC -->{L_YES}<!-- ELSE -->{L_NO}<!-- ENDIF --></td>
+				<td><!-- IF topic_fields.S_SHOW_ON_LISTING -->{L_YES}<!-- ELSE -->{L_NO}<!-- ENDIF --></td>
+				<td>
+					<a href="{topic_fields.U_EDIT}">{L_EDIT}</a>
+					&nbsp;|&nbsp;
+					<a href="{topic_fields.U_DELETE}">{L_DELETE}</a>
+				</td>
+			</tr>
+			<!-- END topic_fields -->
+		</tbody>
+	</table>
+
+<!-- ELSEIF S_GROUP_ROLES_MODE -->
+	<!-- ============ GROUP ROLES ============ -->
+	<form id="acp_group_roles_form" method="post" action="{U_SAVE}">
+		<fieldset>
+			<legend>{L_GEM_GROUP_ROLES_DETAILS}</legend>
+			<p>{L_GEM_GROUP_ROLES_HINT}</p>
+			<dl>
+				<dt><label for="gem_approved_group_ids">{L_GEM_APPROVED_PLAYERS_GROUPS}</label></dt>
+				<dd>
+					<select id="gem_approved_group_ids" name="gem_approved_group_ids[]" multiple="multiple" size="8">
+						<!-- BEGIN approved_groups -->
+						<option value="{approved_groups.GROUP_ID}"<!-- IF approved_groups.SELECTED --> selected="selected"<!-- ENDIF -->>{approved_groups.GROUP_NAME}</option>
+						<!-- END approved_groups -->
+					</select>
+				</dd>
+			</dl>
+			<dl>
+				<dt><label for="gem_archived_group_ids">{L_GEM_ARCHIVED_GROUPS}</label></dt>
+				<dd>
+					<select id="gem_archived_group_ids" name="gem_archived_group_ids[]" multiple="multiple" size="8">
+						<!-- BEGIN archived_groups -->
+						<option value="{archived_groups.GROUP_ID}"<!-- IF archived_groups.SELECTED --> selected="selected"<!-- ENDIF -->>{archived_groups.GROUP_NAME}</option>
+						<!-- END archived_groups -->
+					</select>
+					<br /><span class="gem-hint">{L_GEM_MUTUALLY_EXCLUSIVE_HINT}</span>
+				</dd>
+			</dl>
+		</fieldset>
+		<p class="submit-buttons">
+			<input type="submit" name="submit" class="button1" value="{L_SUBMIT}" />
+			{S_FORM_TOKEN}
+		</p>
+	</form>
+
+<!-- ELSEIF S_RECENT_THREADS_BLOCK_MODE -->
+	<!-- ============ RECENT THREADS BLOCK ============ -->
+	<form id="acp_recent_threads_form" method="post" action="{U_SAVE}">
+		<fieldset>
+			<legend>{L_GEM_RECENT_THREADS_DETAILS}</legend>
+			<p>{L_GEM_RECENT_THREADS_HINT}</p>
+			<dl>
+				<dt><label for="gem_recent_threads_forum_ids">{L_GEM_RECENT_THREADS_FORUMS}</label></dt>
+				<dd>
+					<select id="gem_recent_threads_forum_ids" name="gem_recent_threads_forum_ids[]" multiple="multiple" size="10">
+						<!-- BEGIN forums -->
+						<option value="{forums.FORUM_ID}"<!-- IF forums.SELECTED --> selected="selected"<!-- ENDIF -->>{forums.FORUM_NAME}</option>
+						<!-- END forums -->
+					</select>
+					<br /><span class="gem-hint">{L_GEM_RECENT_THREADS_FORUMS_HINT}</span>
+				</dd>
+			</dl>
+			<dl>
+				<dt><label for="gem_recent_threads_count">{L_GEM_RECENT_THREADS_COUNT}</label></dt>
+				<dd><input type="number" id="gem_recent_threads_count" name="gem_recent_threads_count" value="{RECENT_THREADS_COUNT}" min="1" max="20" class="inputbox" style="width: 60px;" /></dd>
+			</dl>
+		</fieldset>
+		<p class="submit-buttons">
+			<input type="submit" name="submit" class="button1" value="{L_SUBMIT}" />
+			{S_FORM_TOKEN}
+		</p>
+	</form>
+
+<!-- ELSEIF S_COSMETIC_CATEGORIES_MODE and S_EDIT_COSMETIC_CATEGORY -->
+	<!-- ============ COSMETIC CATEGORY ADD/EDIT FORM ============ -->
+	<form id="acp_cosmetic_category_form" method="post" action="{U_SAVE}">
+		<fieldset>
+			<legend>{L_GEM_COSMETIC_CATEGORY_DETAILS}</legend>
+			<dl>
+				<dt><label for="category_name">{L_GEM_CATEGORY_NAME}</label></dt>
+				<dd><input type="text" id="category_name" name="category_name" value="{CATEGORY_NAME}" maxlength="255" class="inputbox" /></dd>
+			</dl>
+			<dl>
+				<dt><label for="template_variable">{L_GEM_TEMPLATE_VARIABLE}</label></dt>
+				<dd>
+					<input type="text" id="template_variable" name="template_variable" value="{TEMPLATE_VARIABLE}" maxlength="64" class="inputbox" placeholder="SIDEBAR_FRAME_VALUE" style="text-transform: uppercase;" />
+					<br /><span class="gem-hint">{L_GEM_TEMPLATE_VARIABLE_HINT}</span>
+				</dd>
+			</dl>
+		</fieldset>
+		<p class="submit-buttons">
+			<input type="submit" name="submit" class="button1" value="{L_SUBMIT}" />
+			{S_FORM_TOKEN}
+		</p>
+	</form>
+
+<!-- ELSEIF S_COSMETIC_CATEGORIES_MODE -->
+	<!-- ============ COSMETIC CATEGORIES LIST ============ -->
+	<p><a href="{U_ADD_COSMETIC_CATEGORY}" class="button2">{L_GEM_ADD_COSMETIC_CATEGORY}</a></p>
+
+	<table cellspacing="1">
+		<thead>
+			<tr>
+				<th>{L_GEM_CATEGORY_NAME}</th>
+				<th>{L_GEM_TEMPLATE_VARIABLE}</th>
+				<th>{L_ACTIONS}</th>
+			</tr>
+		</thead>
+		<tbody>
+			<!-- BEGIN cosmetic_categories -->
+			<tr>
+				<td>{cosmetic_categories.CATEGORY_NAME}</td>
+				<td><code>{cosmetic_categories.TEMPLATE_VARIABLE}</code></td>
+				<td>
+					<a href="{cosmetic_categories.U_EDIT}">{L_EDIT}</a>
+					&nbsp;|&nbsp;
+					<a href="{cosmetic_categories.U_DELETE}">{L_DELETE}</a>
+				</td>
+			</tr>
+			<!-- END cosmetic_categories -->
+		</tbody>
+	</table>
 
 <!-- ELSEIF S_SECTIONS_MODE and S_EDIT_SECTION -->
 	<!-- ============ SECTION ADD/EDIT FORM ============ -->
@@ -616,6 +1052,11 @@
 				<dt><label for="wanted_plot_field">{L_GEM_WANTED_PLOT_FIELD}</label></dt>
 				<dd><input type="checkbox" id="wanted_plot_field" name="wanted_plot_field" value="1"<!-- IF WANTED_PLOT_FIELD --> checked="checked"<!-- ENDIF --> />
 					<br /><span class="gem-hint">{L_GEM_WANTED_PLOT_FIELD_HINT}</span></dd>
+			</dl>
+			<dl>
+				<dt><label for="allow_bbcode">{L_GEM_ALLOW_BBCODE}</label></dt>
+				<dd><input type="checkbox" id="allow_bbcode" name="allow_bbcode" value="1"<!-- IF ALLOW_BBCODE --> checked="checked"<!-- ENDIF --> />
+					<br /><span class="gem-hint">{L_GEM_ALLOW_BBCODE_HINT}</span></dd>
 			</dl>
 		</fieldset>
 		<p class="submit-buttons">

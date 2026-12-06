@@ -1,0 +1,144 @@
+<!-- INCLUDE mcp_header.html -->
+
+<h2>{L_MCP_GEM_CHARACTERS_DIRECTORY}</h2>
+
+<!-- IF S_STATUS_PROMPT -->
+
+	<form id="mcp_status_form" method="post" action="{U_CONFIRM}">
+		<fieldset>
+			<legend>{L_GEM_CONFIRM_STATUS_CHANGE}</legend>
+			<p>{L_GEM_CHANGE_STATUS_TO} <strong>{NEW_STATUS_LABEL}</strong></p>
+			<!-- IF S_REASON_REQUIRED -->
+			<dl>
+				<dt><label for="reason">{L_GEM_REASON}</label></dt>
+				<dd><textarea id="reason" name="reason" rows="3" cols="45"></textarea>
+					<br /><span class="gensmall">{L_GEM_STAFF_REASON_HINT}</span></dd>
+			</dl>
+			<!-- ENDIF -->
+		</fieldset>
+		<p class="submit-buttons">
+			<input type="submit" name="submit" class="button1" value="{L_CONFIRM}" />
+			{S_FORM_TOKEN}
+		</p>
+	</form>
+
+<!-- ELSEIF S_EDIT_CHARACTER -->
+
+	<form id="mcp_character_edit" method="post" action="{U_SAVE}">
+		<fieldset>
+			<legend>{L_GEM_EDIT_CHARACTER}</legend>
+			<dl>
+				<dt><label for="character_name">{L_GEM_WANTED_CHAR_NAME}</label></dt>
+				<dd><input type="text" id="character_name" name="character_name" value="{CHARACTER_NAME}" class="inputbox" /></dd>
+			</dl>
+			<dl>
+				<dt><label for="avatar">{L_GEM_IMAGE_URL}</label></dt>
+				<dd><input type="text" id="avatar" name="avatar" value="{AVATAR_URL}" class="inputbox" /></dd>
+			</dl>
+			<dl>
+				<dt><label for="signature">{L_GEM_SIGNATURE}</label></dt>
+				<dd><textarea id="signature" name="signature" rows="5" cols="45">{SIGNATURE}</textarea></dd>
+			</dl>
+		</fieldset>
+		<p class="submit-buttons">
+			<input type="submit" name="submit" class="button1" value="{L_SUBMIT}" />
+			{S_FORM_TOKEN}
+		</p>
+	</form>
+
+<!-- ELSEIF S_VIEW_CHARACTER -->
+
+	<h3>
+		<!-- IF AVATAR_URL --><img src="{AVATAR_URL}" alt="{CHARACTER_NAME}" style="width: 48px; height: 48px; border-radius: 100%; vertical-align: middle;" /> <!-- ENDIF -->
+		{CHARACTER_NAME}
+	</h3>
+	<dl>
+		<dt>{L_GEM_USERNAME}</dt>
+		<dd><a href="{U_PLAYER_PROFILE}">{USERNAME}</a></dd>
+		<dt>{L_GEM_STATUS}</dt>
+		<dd>{STATUS_LABEL}</dd>
+	</dl>
+
+	<p>
+		<a href="{U_PUBLIC_PROFILE}">{L_GEM_VIEW_PUBLIC_PROFILE}</a>
+		&nbsp;|&nbsp;
+		<a href="{U_EDIT}">{L_EDIT}</a>
+	</p>
+
+	<div class="gem-mcp-actions">
+		<!-- IF not S_ACTIVE -->
+		<a href="{U_SET_STATUS}&amp;new_status=1">{L_GEM_SET_ACTIVE}</a>
+		&nbsp;|&nbsp;
+		<!-- ENDIF -->
+		<!-- IF not S_ARCHIVED -->
+		<a href="{U_SET_STATUS}&amp;new_status=2">{L_GEM_SET_ARCHIVED}</a>
+		&nbsp;|&nbsp;
+		<!-- ENDIF -->
+		<!-- IF not S_DEACTIVATED -->
+		<a href="{U_SET_STATUS}&amp;new_status=3">{L_GEM_SET_DEACTIVATED}</a>
+		&nbsp;|&nbsp;
+		<!-- ENDIF -->
+		<!-- IF S_PENDING -->
+		<a href="{U_SET_STATUS}&amp;new_status=5">{L_GEM_SET_DECLINED}</a>
+		<!-- ENDIF -->
+	</div>
+
+	<h4>{L_GEM_STATUS_HISTORY}</h4>
+	<table cellspacing="1">
+		<thead>
+			<tr>
+				<th>{L_GEM_WHEN}</th>
+				<th>{L_GEM_CHANGE}</th>
+				<th>{L_GEM_REASON}</th>
+				<th>{L_GEM_CHANGED_BY}</th>
+			</tr>
+		</thead>
+		<tbody>
+			<!-- BEGIN status_history -->
+			<tr>
+				<td>{status_history.TIME}</td>
+				<td>{status_history.OLD_STATUS} &rarr; {status_history.NEW_STATUS}</td>
+				<td>{status_history.REASON}</td>
+				<td>{status_history.CHANGED_BY}</td>
+			</tr>
+			<!-- END status_history -->
+		</tbody>
+	</table>
+
+<!-- ELSE -->
+
+	<form method="get" action="{U_ACTION}">
+		<select name="status">
+			<option value="0">{L_GEM_ALL_STATUSES}</option>
+			<!-- BEGIN status_filter_options -->
+			<option value="{status_filter_options.VALUE}"<!-- IF status_filter_options.SELECTED --> selected="selected"<!-- ENDIF -->>{status_filter_options.LABEL}</option>
+			<!-- END status_filter_options -->
+		</select>
+		<input type="text" name="search" value="{SEARCH_VALUE}" placeholder="{L_GEM_SEARCH_PLACEHOLDER}" class="inputbox" />
+		<input type="submit" class="button2" value="{L_GEM_FILTER}" />
+	</form>
+
+	<table cellspacing="1">
+		<thead>
+			<tr>
+				<th>{L_GEM_WANTED_CHAR_NAME}</th>
+				<th>{L_GEM_USERNAME}</th>
+				<th>{L_GEM_STATUS}</th>
+				<th>{L_ACTIONS}</th>
+			</tr>
+		</thead>
+		<tbody>
+			<!-- BEGIN characters -->
+			<tr>
+				<td>{characters.CHARACTER_NAME}</td>
+				<td><a href="{characters.U_PLAYER_PROFILE}">{characters.USERNAME}</a></td>
+				<td>{characters.STATUS_LABEL}</td>
+				<td><a href="{characters.U_VIEW}">{L_VIEW}</a></td>
+			</tr>
+			<!-- END characters -->
+		</tbody>
+	</table>
+
+<!-- ENDIF -->
+
+<!-- INCLUDE mcp_footer.html -->

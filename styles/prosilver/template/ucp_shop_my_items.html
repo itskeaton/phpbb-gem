@@ -1,0 +1,33 @@
+<!-- INCLUDE ucp_header.html -->
+
+<h2>{L_UCP_SHOP_MY_ITEMS}</h2>
+
+<!-- IF not .purchases -->
+<p class="gensmall">{L_GEM_NO_ITEMS_OWNED}</p>
+<!-- ENDIF -->
+
+<!-- BEGIN purchases -->
+<div class="gem-shop-tile">
+	<!-- IF purchases.DISPLAY_IMAGE_URL -->
+	<img src="{purchases.DISPLAY_IMAGE_URL}" alt="{purchases.NAME}" style="max-width: 100%; max-height: 150px;" />
+	<!-- ENDIF -->
+	<h3>{purchases.NAME}</h3>
+	<p>{purchases.DESCRIPTION}</p>
+	<p class="gensmall">{L_GEM_PURCHASED}: {purchases.TIME}</p>
+
+	<!-- IF purchases.S_IS_COSMETIC -->
+		<form method="post" action="{purchases.U_ASSIGN}">
+			<label for="character_id_{purchases.PURCHASE_ID}">{L_GEM_ASSIGNED_TO}{L_COLON}</label>
+			<select id="character_id_{purchases.PURCHASE_ID}" name="character_id">
+				<!-- BEGIN assign_options -->
+				<option value="{purchases.assign_options.CHARACTER_ID}"<!-- IF purchases.assign_options.SELECTED --> selected="selected"<!-- ENDIF -->>{purchases.assign_options.CHARACTER_NAME}</option>
+				<!-- END assign_options -->
+			</select>
+			<input type="submit" name="submit" class="button2" value="{L_GEM_ASSIGN}" />
+			{S_FORM_TOKEN}
+		</form>
+	<!-- ENDIF -->
+</div>
+<!-- END purchases -->
+
+<!-- INCLUDE ucp_footer.html -->

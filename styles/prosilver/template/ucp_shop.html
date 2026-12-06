@@ -2,11 +2,14 @@
 
 <h2>{L_UCP_SHOP_BROWSE}</h2>
 
-<p><strong>{L_GEM_YOUR_BALANCE}</strong> {BALANCE}</p>
+<p><strong>{L_GEM_YOUR_BALANCE}</strong> {BALANCE} &nbsp;|&nbsp; <a href="{U_MY_ITEMS}">{L_UCP_SHOP_MY_ITEMS}</a></p>
 
 <div id="gem-shop-grid">
 	<!-- BEGIN shop_items -->
 	<div class="gem-shop-tile">
+		<!-- IF shop_items.DISPLAY_IMAGE_URL -->
+		<img src="{shop_items.DISPLAY_IMAGE_URL}" alt="{shop_items.NAME}" style="max-width: 100%; max-height: 150px;" />
+		<!-- ENDIF -->
 		<h3>{shop_items.NAME}</h3>
 		<p>{shop_items.DESCRIPTION}</p>
 		<p><strong>{shop_items.COST}</strong> {L_GEM_POINTS}</p>
